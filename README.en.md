@@ -24,12 +24,17 @@ Every proposal states the target, how it is built now, the alternative, what imp
 
 ## Install
 
-Copy the files into your project's `.claude/` folder (or `~/.claude/` to use hojicha in every project):
+Install from the GitHub URL with the [skills](https://github.com/vercel-labs/skills) CLI (requires Node.js):
 
 ```
-skills/hojicha/SKILL.md   ->  .claude/skills/hojicha/SKILL.md
-agents/*.md               ->  .claude/agents/
+# into the current project
+npx skills add https://github.com/rkamiya/hojicha --skill hojicha
+
+# for every project
+npx skills add https://github.com/rkamiya/hojicha --skill hojicha -g
 ```
+
+To install by hand, copy the whole `skills/hojicha/` folder into your project's `.claude/skills/` (or `~/.claude/skills/` for every project). The roasters live inside that folder.
 
 ## Usage
 
@@ -64,7 +69,7 @@ The prompts are written in Japanese, so reports come out in Japanese.
 
 ## Adding a roaster
 
-Add a Markdown file to `agents/`. hojicha runs every subagent whose `description` contains **焙煎士（ロースター）** as a roaster, so no change to the skill is needed. Copy an existing roaster and keep the same proposal format.
+Add a Markdown file to `skills/hojicha/roasters/`. hojicha runs every file in that folder as a roaster, so no change to the skill is needed. The file name (without `.md`) is the roaster's name, which `--roasters` also uses. Copy an existing roaster and keep the same proposal format.
 
 ## License
 
