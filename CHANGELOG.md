@@ -4,9 +4,12 @@ Release files are published in [Releases](https://github.com/rkamiya/hojicha/rel
 
 ## Unreleased
 
+## [0.2.0] - 2026-12-10
+
 ### Changed
 - Roasters moved from `agents/` into `skills/hojicha/roasters/`, so the whole skill installs in one step, including with `npx skills add https://github.com/rkamiya/hojicha --skill hojicha`.
 - hojicha now treats every file in `roasters/` as a roaster, instead of looking for subagents whose description contains 焙煎士（ロースター）.
+- README install steps now use `npx skills add` or copying the `skills/hojicha/` folder.
 
 ## [0.1.0] - 2026-12-10
 
@@ -18,4 +21,5 @@ Release files are published in [Releases](https://github.com/rkamiya/hojicha/rel
 - Four roasters: `hierarchist`, `separatist`, `extensionist`, and `conformist`.
 - README in Japanese (`README.md`) and English (`README.en.md`).
 
+[0.2.0]: https://github.com/rkamiya/hojicha/releases/tag/v0.2.0
 [0.1.0]: https://github.com/rkamiya/hojicha/releases/tag/v0.1.0
