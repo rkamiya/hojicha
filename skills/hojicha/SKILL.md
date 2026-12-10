@@ -3,7 +3,7 @@ name: hojicha
 description: A design review that sniffs out choices likely to spark future fires, before they ignite.
 argument-hint: "[base-branch] [--roasters name1,name2]"
 disable-model-invocation: true
-allowed-tools: Bash(git diff *) Bash(git log *) Bash(git rev-parse *) Bash(git branch *)
+allowed-tools: Read Glob Bash(git diff *) Bash(git log *) Bash(git rev-parse *) Bash(git branch *)
 ---
 
 # hojicha 設計レビュー
@@ -33,19 +33,20 @@ allowed-tools: Bash(git diff *) Bash(git log *) Bash(git rev-parse *) Bash(git b
 - `git diff <base>...HEAD --stat` で差分があることを確認する。差分がなければ、その旨を伝えて終了する。
 
 ### 3. 起動するロースターを決める
-- 利用可能なサブエージェントのうち、description に「焙煎士（ロースター）」と書かれたものをロースターとする。
+- このスキルのフォルダ（`${CLAUDE_SKILL_DIR}`）にある `roasters/` の `.md` ファイルを、1ファイル1ロースターとする。ロースターの名前はファイル名から `.md` を除いたもの（`roasters/hierarchist.md` なら `hierarchist`）。
 - `--roasters` の指定がなければ、ロースターを**すべて**起動する。
-- `--roasters` の指定があれば、名前が一致するロースターだけを起動する。名前は `hojicha:` のような接頭辞を除いた部分で照合する（`hierarchist` は `hojicha:hierarchist` に一致する）。
+- `--roasters` の指定があれば、名前が一致するロースターだけを起動する。
 - 指定された名前のうち、一致するロースターが無いものが1つでもあれば、起動せずに、その名前と利用可能なロースターの一覧を伝えて終了する（一致したものだけで勝手に進めない）。
-- ロースターが1体も見つからなければ、その旨を伝えて終了する。
+- ロースターが1人も見つからなければ、その旨を伝えて終了する。
 
 ### 4. ロースターを並列で起動する
-手順3で決めたロースターを、**1つのメッセージ内で同時に**起動する。
+手順3で決めたロースターごとに、汎用のサブエージェントを1つずつ、**1つのメッセージ内で同時に**起動する。
 
-各サブエージェントへの依頼文には次だけを含める:
-- 比較基準（base）の名前
-- この変更の目的（コミットメッセージやブランチ名、会話から分かる範囲で2〜3行）
-- 「あなたの定義どおりに提案を返してください」という一文
+各サブエージェントへの依頼文は、次の順で組み立てる:
+1. そのロースターのファイルの本文（frontmatter を除いた部分）を、そのまま全文
+2. 比較基準（base）の名前
+3. この変更の目的（コミットメッセージやブランチ名、会話から分かる範囲で2〜3行）
+4. 「上の定義どおりに提案を返してください。ファイルの変更やサブエージェントの起動はしないでください」という一文
 
 **守ること:**
 - あるロースターの出力を、別のロースターへの依頼文に含めない（互いの提案を見せない）。
@@ -72,7 +73,7 @@ allowed-tools: Bash(git diff *) Bash(git log *) Bash(git rev-parse *) Bash(git b
 - 結果を `review/hojicha/<YYYY-MM-DD>-<ブランチ名>.md` に書き出す。内容は次のとおり:
   - 起動したロースターの一覧（`--roasters` で絞った場合はその旨も）
   - 提案ごとの表（ロースター名・提案タイトル・推奨レベル・理由1〜3行）
-  - 複数のロースターが重なって指摘した箇所（起動したロースターが1体なら省略）
+  - 複数のロースターが重なって指摘した箇所（起動したロースターが1人なら省略）
   - 各ロースターの提案の原文（折りたたみ用に `<details>` で囲む）
 
 ### 7. ユーザーへの報告

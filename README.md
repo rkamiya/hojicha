@@ -24,12 +24,17 @@ hojicha はすべての提案に推奨レベルを付けて、Markdown ファイ
 
 ## インストール
 
-プロジェクトの `.claude/` フォルダにファイルをコピーします（すべてのプロジェクトで使う場合は `~/.claude/` にコピーします）。
+[skills](https://github.com/vercel-labs/skills) CLI で、GitHub の URL からインストールできます（Node.js が必要です）。
 
 ```
-skills/hojicha/SKILL.md   ->  .claude/skills/hojicha/SKILL.md
-agents/*.md               ->  .claude/agents/
+# 今のプロジェクトに入れる
+npx skills add https://github.com/rkamiya/hojicha --skill hojicha
+
+# すべてのプロジェクトで使えるようにする
+npx skills add https://github.com/rkamiya/hojicha --skill hojicha -g
 ```
+
+手でコピーする場合は、`skills/hojicha/` フォルダをまるごと、プロジェクトの `.claude/skills/` にコピーしてください（すべてのプロジェクトで使う場合は `~/.claude/skills/` にコピーします）。ロースターもこのフォルダに入っています。
 
 ## 使い方
 
@@ -62,7 +67,7 @@ agents/*.md               ->  .claude/agents/
 
 ## ロースターを追加する
 
-`agents/` に Markdown ファイルを1つ追加します。hojicha は、`description` に **焙煎士（ロースター）** と書かれたサブエージェントをすべてロースターとして起動するので、スキル側の変更は要りません。既存のロースターをコピーして、提案の書式はそのまま使ってください。
+`skills/hojicha/roasters/` に Markdown ファイルを1つ追加します。hojicha は、このフォルダにあるファイルをすべてロースターとして起動するので、スキル側の変更は要りません。ファイル名（`.md` を除く）がロースターの名前になり、`--roasters` での指定にも使います。既存のロースターをコピーして、提案の書式はそのまま使ってください。
 
 ## ライセンス
 
