@@ -1,0 +1,11 @@
+name: Feature request / 機能の要望
+description: Suggest a new feature or check / 新しい機能やチェック項目を提案する
+labels: [enhancement]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: Request / 要望
+      description: What you would like and why / 実現したいことと、その理由
+    validations:
+      required: true

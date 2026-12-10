@@ -1,0 +1,31 @@
+name: Bug report / 不具合の報告
+description: Report a problem with hojicha / hojicha の不具合を報告する
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: hojicha version / hojicha のバージョン
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment / 実行環境
+      description: OS and runtime versions / OS とランタイムのバージョン
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened / 発生した内容
+      description: Steps to reproduce, what you expected, and what happened / 再現手順、期待した動作、実際の動作
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / ログ
+      description: Relevant output or logs. Remove any personal information first. / 関連する出力やログ。個人情報は削除してから貼り付けてください。
+      render: text
